@@ -51,6 +51,16 @@ nav ul a:hover {
   text-decoration: underline;
 }
 
+.hamburger {
+  display: none;
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 1.8rem;
+  cursor: pointer;
+  padding: 0;
+}
+
 /* ── SLIDER ── */
 .slider-section {
   background: #1b5e20;
@@ -352,5 +362,40 @@ footer {
 
   nav ul {
     gap: 12px;
+  }
+
+  .hamburger {
+    display: block;
+  }
+
+  .nav-menu {
+    position: absolute;
+    top: 60px;
+    left: 0;
+    right: 0;
+    background: #2e7d32;
+    flex-direction: column;
+    gap: 0;
+    padding: 16px 24px;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+  }
+
+  .nav-menu.active {
+    max-height: 300px;
+  }
+
+  .nav-menu li {
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  .nav-menu li:last-child {
+    border-bottom: none;
+  }
+
+  nav {
+    position: relative;
   }
 }

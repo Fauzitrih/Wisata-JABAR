@@ -63,5 +63,18 @@ function OpenVideo(url) {
   window.open(url, '_blank');
 }
 
+// Toggle hamburger menu
+function toggleMenu() {
+  const navMenu = document.querySelector('.nav-menu');
+  navMenu.classList.toggle('active');
+}
+
+// Tutup menu saat window di-resize ke desktop
+window.addEventListener('resize', () => {
+  if (window.innerWidth > 600) {
+    document.querySelector('.nav-menu').classList.remove('active');
+  }
+});
+
 // Mulai saat halaman siap
 document.addEventListener('DOMContentLoaded', startAutoPlay);
