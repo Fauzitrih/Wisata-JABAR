@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wisata Jawa Barat</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <nav>
+    <div class="logo">
+      <img src="gambar/logo jabar.png" alt="Logo Jawa Barat" class="logo-img">
+      <h2>Wisata Jawa Barat</h2>
+    </div>
+    <ul>
+      <li><a href="#slider">Beranda</a></li>
+      <li><a href="#destinasi">Destinasi</a></li>
+      <li><a href="#tentang">Tentang</a></li>
+    </ul>
+  </nav>
+
+  <!-- SLIDER -->
+  <div class="slider-section" id="slider">
+    <h1>Selamat Datang di Wisata Jawa Barat</h1>
+    <div class="slider">
+
+      <!-- Slide 1: Kawah Putih -->
+      <div class="slide active"
+        style="background: linear-gradient(to bottom, rgba(0,0,0,0.2), rgba(0,0,0,0.55)), url('gambar/kawah putih.jpg') center/cover no-repeat;">
+        <div class="slide-text">
+          <h2>Kawah Putih</h2>
+          <p>Danau kawah vulkanik berwarna tosca yang memukau di Ciwidey, Bandung.</p>
+        </div>
+      </div>
+
+      <!-- Slide 2: Pangandaran -->
+      <div class="slide"
+        style="background: linear-gradient(to bottom, rgba(0,0,0,0.2), rgba(0,0,0,0.55)), url('gambar/pangandaran.jpeg') center/cover no-repeat;">
+        <div class="slide-text">
+          <h2>Pantai Pangandaran</h2>
+          <p>Pantai dengan pasir hitam dan putih di pesisir selatan Jawa Barat yang memesona.</p>
+        </div>
+      </div>
+
+      <!-- Slide 3: Taman Langit -->
+      <div class="slide"
+        style="background: linear-gradient(to bottom, rgba(0,0,0,0.2), rgba(0,0,0,0.55)), url('gambar/taman langit.jpg') center/cover no-repeat;">
+        <div class="slide-text">
+          <h2>Taman Langit</h2>
+          <p>Destinasi wisata di ketinggian dengan pemandangan hamparan awan dan panorama pegunungan di Pangalengan,
+            Bandung.</p>
+        </div>
+      </div>
+
+      <!-- Slide 4: Situ Patenggang -->
+      <div class="slide"
+        style="background: linear-gradient(to bottom, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0)), url('gambar/situ\ patenggang.jpg') center/cover no-repeat;">
+        <div class="slide-text">
+          <h2>Situ Patenggang</h2>
+          <p>Danau romantis di Rancabali dikelilingi perkebunan teh Malabar. Sewa perahu mengelilingi Pulau Asmara.</p>
+        </div>
+      </div>
+
+      <!-- Slide 5: Tagala Tilu Cicerem -->
+      <div class="slide"
+        style="background: linear-gradient(to bottom, rgba(0,0,0,0.2), rgba(0,0,0,0.55)), url('gambar/talaga\ biru.jpg') center/cover no-repeat;">
+        <div class="slide-text">
+          <h2>Tagala Tilu Cicerem</h2>
+          <p>Destinasi wisata alam dengan tiga mata air alami yang jernih dan suasana alam yang asri di Jawa Barat.</p>
+        </div>
+      </div>
+
+      <!-- Slide 6: Gunung Papandayan -->
+      <div class="slide"
+        style="background: linear-gradient(to bottom, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0)), url('gambar/gunung\ papandayan.jpg') center/cover no-repeat;">
+        <div class="slide-text">
+          <h2>Gunung Papandayan</h2>
+          <p>Gunung berapi aktif di Garut dengan kawasan hutan mati, kawah aktif, dan padang edelweiss.</p>
+        </div>
+      </div>
+
+      <button class="slider-btn prev" onclick="WisataApp.prevSlide()">&#10094;</button>
+      <button class="slider-btn next" onclick="WisataApp.nextSlide()">&#10095;</button>
+    </div>
+
+    <div class="dots">
+      <div class="dot active" onclick="WisataApp.goToSlide(1)"></div>
+      <div class="dot" onclick="WisataApp.goToSlide(2)"></div>
+      <div class="dot" onclick="WisataApp.goToSlide(3)"></div>
+      <div class="dot" onclick="WisataApp.goToSlide(4)"></div>
+      <div class="dot" onclick="WisataApp.goToSlide(5)"></div>
+      <div class="dot" onclick="WisataApp.goToSlide(6)"></div>
+    </div>
+  </div>
+  <!-- DESTINASI -->
+  <div class="section" id="destinasi">
+    <h2>Destinasi Wisata Pilihan</h2>
+    <p class="sub">Temukan tempat-tempat wisata terbaik di Jawa Barat</p>
+    <hr class="divider">
+
+    <!-- Card 1 -->
+    <div class="card">
+      <div class="video-box v1" id="vw1"
+        onclick="WisataApp.playVideo(1,'https://www.youtube.com/embed/uWrCaKA5kRw?autoplay=1')">
+        <div class="play-overlay">
+          <div class="play-circle">▶</div>
+          <span>Video Kawah Putih</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <h3>Kawah Putih</h3>
+        <p>Danau kawah vulkanik berwarna tosca yang memukau di Ciwidey, Kabupaten Bandung. Suhu sejuk 8–22°C. Lokasi:
+          Jl. Raya Soreang–Ciwidey KM 25, Bandung Selatan.</p>
+        <div class="links">
+          <a href="https://sites.google.com/view/wisata-kawah-putih/home" target="_blank" class="web">🌐 Website</a>
+          <a href="https://www.instagram.com/wisatakawahputih/" target="_blank" class="ig">📸 Instagram</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="card">
+      <div class="video-box v2" id="vw2"
+        onclick="WisataApp.playVideo(2,'https://www.youtube.com/embed/F9kmvI0nA74?autoplay=1')">
+        <div class="play-overlay">
+          <div class="play-circle">▶</div>
+          <span>Video Pangandaran</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <h3>Pantai Pangandaran</h3>
+        <p>Pantai dengan pasir hitam dan putih berpadu indah di pesisir selatan. Tersedia snorkeling, sunset, dan
+          kuliner laut. Lokasi: Kec. Pangandaran, Kab. Pangandaran.</p>
+        <div class="links">
+          <a href="https://www.mypangandaran.com/wisata/pantai-pangandaran" target="_blank" class="web">🌐 Website</a>
+          <a href="https://www.instagram.com/pantai_pangandaran/" target="_blank" class="ig">📸 Instagram</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="card">
+      <div class="video-box v3" id="vw3"
+        onclick="WisataApp.playVideo(3,'https://www.youtube.com/embed/HUyE-7EFzAY?autoplay=1')">
+        <div class="play-overlay">
+          <div class="play-circle">▶</div>
+          <span>Video Taman Langit</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <h3>Taman Langit</h3>
+        <p>Destinasi wisata alam di ketinggian dengan pemandangan hamparan awan dan panorama pegunungan yang memukau di
+          pangalengan, Kabupaten Bandung
+          Jawa Barat.</p>
+        <div class="links">
+          <a href="https://www.tamanlangitpangalengan.com/" target="_blank" class="web">🌐 Website</a>
+          <a href="https://instagram.com/tamanlangit" target="_blank" class="ig">📸 Instagram</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 4 -->
+    <div class="card">
+      <div class="video-box v4" id="vw4"
+        onclick="WisataApp.playVideo(4,'https://www.youtube.com/embed/lm3AbFQRIS0?autoplay=1')">
+        <div class="play-overlay">
+          <div class="play-circle">▶</div>
+          <span>Video Situ Patenggang</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <h3>Situ Patenggang</h3>
+        <p>Danau romantis di Rancabali, dikelilingi perkebunan teh Malabar. Bisa menyewa perahu mengelilingi Pulau
+          Asmara. Lokasi: Rancabali, Kab. Bandung.</p>
+        <div class="links">
+          <a href="https://www.situpatenggangciwidey.com/" target="_blank" class="web">🌐 Website</a>
+          <a href="https://www.instagram.com/wisatasitupatenggang/?hl=id" target="_blank" class="ig">📸 Instagram</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 5 -->
+    <div class="card">
+      <div class="video-box v5" id="vw5"
+        onclick="WisataApp.playVideo(5,'https://www.youtube.com/embed/iN-ZJmh95Fk?autoplay=1')">
+        <div class="play-overlay">
+          <div class="play-circle">▶</div>
+          <span>Video Talaga Biru Cicerem</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <h3>Talaga Biru Cicerem</h3>
+        <p>Danau alami berwarna biru kehijauan yang memukau di kawasan Kadipaten, Majalengka. Dikelilingi hutan pinus
+          yang sejuk dan asri.</p>
+        <div class="links">
+          <a href="https://jadesta.kemenparekraf.go.id/paket/wisata_telaga_biru_cicerem" target="_blank" class="web">🌐 Website</a>
+          <a href="https://www.instagram.com/telagabiruciceremofficial/" target="_blank" class="ig">📸 Instagram</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 6 -->
+    <div class="card">
+      <div class="video-box v6" id="vw6" onclick="WisataApp.playVideo(6,'https://www.youtube.com/embed/OYTUM8isbGI')">
+        <div class="play-overlay">
+          <div class="play-circle">▶</div>
+          <span>Video Gunung Papandayan</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <h3>Gunung Papandayan</h3>
+        <p>Gunung berapi aktif di Garut dengan kawasan hutan mati (ghost forest), kawah aktif, dan padang edelweiss.
+          Lokasi: Cisurupan, Kab. Garut.</p>
+        <div class="links">
+          <a href="https://papandayantrip.com/jalur-pendakian-gunung-papandayan/" target="_blank" class="web">🌐 Website</a>
+          <a href="https://www.instagram.com/papandayan_id/" target="_blank" class="ig">📸 Instagram</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- TENTANG -->
+  <div class="about" id="tentang">
+    <h2>Tentang Portal Ini</h2>
+    <p>Portal informasi pariwisata Jawa Barat yang menyajikan destinasi wisata terbaik lengkap dengan video, lokasi, dan
+      tautan resmi tempat wisata. Kami hadir untuk memudahkan Anda merencanakan perjalanan ke Tanah Pasundan.</p>
+  </div>
+
+  <!-- FOOTER -->
+  <footer id="footer">
+    <div class="footer-bottom">
+      &copy; 2026 Wisata Jawa Barat
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
