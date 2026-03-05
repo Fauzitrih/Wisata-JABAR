@@ -65,14 +65,23 @@ function OpenVideo(url) {
 
 // Toggle hamburger menu
 function toggleMenu() {
-  const navMenu = document.querySelector('.nav-menu');
+  const navMenu = document.getElementById('navMenu');
   navMenu.classList.toggle('active');
 }
 
-// Tutup menu saat window di-resize ke desktop
-window.addEventListener('resize', () => {
-  if (window.innerWidth > 600) {
-    document.querySelector('.nav-menu').classList.remove('active');
+function closeMenu() {
+  const navMenu = document.getElementById('navMenu');
+  navMenu.classList.remove('active');
+}
+
+// Tutup menu saat klik di luar
+document.addEventListener('click', function(event) {
+  const nav = document.querySelector('nav');
+  const navMenu = document.getElementById('navMenu');
+  const hamburger = document.querySelector('.hamburger');
+  
+  if (!nav.contains(event.target)) {
+    navMenu.classList.remove('active');
   }
 });
 
