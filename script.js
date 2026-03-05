@@ -1,81 +1,67 @@
-const WisataApp = {
-  currentSlide: 1,
-  totalSlides: 6,
-  autoPlayInterval: null,
+let currentSlide = 1;
+const totalSlides = 6;
+let autoPlayInterval;
 
-  // Inisialisasi aplikasi
-  init() {
-    this.startAutoPlay();
-  },
+// Tampilkan slide ke-n
+function showSlide(n) {
+  if (n > totalSlides) currentSlide = 1;
+  if (n < 1) currentSlide = totalSlides;
 
-  // Tampilkan slide tertentu
-  showSlide(n) {
-    const slides = document.querySelectorAll('.slide');
-    const dots = document.querySelectorAll('.dot');
+  document.querySelectorAll('.slide').forEach((el, i) =>
+    el.classList.toggle('active', i === currentSlide - 1)
+  );
+  document.querySelectorAll('.dot').forEach((el, i) =>
+    el.classList.toggle('active', i === currentSlide - 1)
+  );
+}
 
-    // Loop slide
-    if (n > this.totalSlides) this.currentSlide = 1;
-    if (n < 1) this.currentSlide = this.totalSlides;
+function prevSlide() {
+  currentSlide--;
+  showSlide(currentSlide);
+  resetAutoPlay();
+}
 
-    // Sembunyikan semua slide
-    slides.forEach(slide => slide.classList.remove('active'));
-    dots.forEach(dot => dot.classList.remove('active'));
+function nextSlide() {
+  currentSlide++;
+  showSlide(currentSlide);
+  resetAutoPlay();
+}
 
-    // Tampilkan slide aktif
-    slides[this.currentSlide - 1].classList.add('active');
-    dots[this.currentSlide - 1].classList.add('active');
-  },
+function goToSlide(n) {
+  currentSlide = n;
+  showSlide(currentSlide);
+  resetAutoPlay();
+}
 
-  // Slide sebelumnya
-  prevSlide() {
-    this.currentSlide--;
-    this.showSlide(this.currentSlide);
-    this.resetAutoPlay();
-  },
+function startAutoPlay() {
+  autoPlayInterval = setInterval(() => {
+    currentSlide++;
+    showSlide(currentSlide);
+  }, 5000);
+}
 
-  // Slide berikutnya
-  nextSlide() {
-    this.currentSlide++;
-    this.showSlide(this.currentSlide);
-    this.resetAutoPlay();
-  },
+function resetAutoPlay() {
+  clearInterval(autoPlayInterval);
+  startAutoPlay();
+}
 
-  // Ke slide tertentu (dari dot indicator)
-  goToSlide(n) {
-    this.currentSlide = n;
-    this.showSlide(this.currentSlide);
-    this.resetAutoPlay();
-  },
-
-  // Auto play slider setiap 5 detik
-  startAutoPlay() {
-    this.autoPlayInterval = setInterval(() => {
-      this.currentSlide++;
-      this.showSlide(this.currentSlide);
-    }, 5000);
-  },
-
-  // Reset auto play
-  resetAutoPlay() {
-    clearInterval(this.autoPlayInterval);
-    this.startAutoPlay();
-  },
-
-  // Putar video
-  playVideo(cardNum, videoUrl) {
-    const videoBox = document.getElementById(`vw${cardNum}`);
-    if (!videoBox.querySelector('iframe')) {
-      const iframe = document.createElement('iframe');
-      iframe.src = videoUrl;
-      iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
-      iframe.allowFullscreen = true;
-      videoBox.innerHTML = '';
-      videoBox.appendChild(iframe);
-    }
+// Putar video YouTube saat thumbnail diklik
+function playVideo(cardNum, videoUrl) {
+  const box = document.getElementById(`vw${cardNum}`);
+  if (!box.querySelector('iframe')) {
+    const iframe = document.createElement('iframe');
+    iframe.src = videoUrl;
+    iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+    iframe.allowFullscreen = true;
+    box.innerHTML = '';
+    box.appendChild(iframe);
   }
-};
+}
 
-// Jalankan aplikasi saat halaman dimuat
-document.addEventListener('DOMContentLoaded', () => {
-  WisataApp.init();
-});
+// Buka video YouTube di tab baru
+function OpenVideo(url) {
+  window.open(url, '_blank');
+}
+
+// Mulai saat halaman siap
+document.addEventListener('DOMContentLoaded', startAutoPlay);

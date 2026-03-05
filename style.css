@@ -28,7 +28,6 @@ nav .logo {
 
 nav .logo h2 {
   font-size: 1.2rem;
-  margin: 0;
 }
 
 .logo-img {
@@ -79,73 +78,41 @@ nav ul a:hover {
   position: absolute;
   inset: 0;
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: flex-end;
+  align-items: flex-end;
   opacity: 0;
   transition: opacity .8s;
-  font-size: 1.2rem;
-  font-weight: bold;
   color: #fff;
   background-size: cover;
   background-position: center;
+  background-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.6));
 }
 
 .slide.active {
   opacity: 1;
 }
 
-.slide:nth-child(1) {
-  background: linear-gradient(135deg, rgba(56, 142, 60, 0.6), rgba(27, 94, 32, 0.6)), url('gambar/slide1.jpg');
-  background-size: cover;
-  background-position: center;
-}
-
-.slide:nth-child(2) {
-  background: linear-gradient(135deg, rgba(21, 101, 192, 0.6), rgba(13, 71, 161, 0.6)), url('gambar/slide2.jpg');
-  background-size: cover;
-  background-position: center;
-}
-
-.slide:nth-child(3) {
-  background: linear-gradient(135deg, rgba(106, 27, 154, 0.6), rgba(74, 20, 140, 0.6)), url('gambar/slide3.jpg');
-  background-size: cover;
-  background-position: center;
-}
-
-.slide:nth-child(4) {
-  background: linear-gradient(135deg, rgba(245, 127, 23, 0.6), rgba(230, 81, 0, 0.6)), url('gambar/slide4.jpg');
-  background-size: cover;
-  background-position: center;
-}
-
-.slide:nth-child(5) {
-  background: linear-gradient(135deg, rgba(0, 105, 92, 0.6), rgba(0, 77, 64, 0.6)), url('gambar/slide5.jpg');
-  background-size: cover;
-  background-position: center;
-}
-
-.slide-image {
-  display: none;
+/* Overlay gelap di atas gambar setiap slide */
+.slide::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.6));
 }
 
 .slide-text {
+  position: relative;
+  z-index: 1;
+  padding: 20px 24px;
   text-align: left;
-  width: auto;
-  background: rgba(0, 0, 0, 0.7);
-  padding: 30px;
-  border-radius: 0;
-  margin: 0;
 }
 
 .slide-text h2 {
-  font-size: 2rem;
-  margin-bottom: 8px;
-  font-weight: bold;
+  font-size: 1.8rem;
+  margin-bottom: 6px;
 }
 
 .slide-text p {
-  font-size: 1rem;
+  font-size: .95rem;
   opacity: 0.9;
 }
 
@@ -225,7 +192,6 @@ hr.divider {
   background: #fff;
   border-radius: 8px;
   border: 1px solid #e0e0e0;
-  padding: 0;
   margin-bottom: 20px;
   overflow: hidden;
 }
@@ -235,12 +201,12 @@ hr.divider {
   width: 220px;
   min-width: 220px;
   height: 140px;
+  flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
   position: relative;
-  flex-shrink: 0;
 }
 
 .video-box iframe {
@@ -251,15 +217,22 @@ hr.divider {
   border: 0;
 }
 
-.play-overlay {
+.thumb {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
+  object-fit: cover;
+}
+
+.play-overlay {
+  position: absolute;
+  inset: 0;
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
+  background: rgba(0, 0, 0, 0.25);
   color: #fff;
-  font-size: .8rem;
 }
 
 .play-circle {
@@ -275,30 +248,7 @@ hr.divider {
   margin-bottom: 6px;
 }
 
-/* warna background tiap video */
-.v1 {
-  background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), url('gambar/kawah putih.jpg') center/cover no-repeat;
-}
 
-.v2 {
-  background: linear-gradient(135deg, #1565c0, #0d47a1);
-}
-
-.v3 {
-  background: url('gambar/taman langit.jpg') center/cover no-repeat;
-}
-
-.v4 {
-  background: linear-gradient(135deg, #f57f17, #e65100);
-}
-
-.v5 {
-  background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), url('gambar/talaga biru.jpg') center/cover no-repeat;
-}
-
-.v6 {
-  background: linear-gradient(135deg, #c62828, #b71c1c);
-}
 
 /* ── CARD BODY ── */
 .card-body {
@@ -376,50 +326,16 @@ hr.divider {
 footer {
   background: #1b5e20;
   color: #fff;
-  padding: 30px 24px;
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 100px;
-}
-
-footer h4 {
-  font-size: 1rem;
-  margin-bottom: 8px;
-}
-
-footer p {
-  font-size: .85rem;
-  line-height: 1.8;
-  opacity: .85;
-}
-
-.footer-social {
-  display: flex;
-  gap: 10px;
-  margin-top: 10px;
-}
-
-.footer-social a {
-  background: rgba(255, 255, 255, .15);
-  color: #fff;
-  padding: 5px 12px;
-  border-radius: 4px;
-  text-decoration: none;
-  font-size: .8rem;
-}
-
-.footer-social a:hover {
-  background: rgba(255, 255, 255, .3);
+  min-height: 80px;
 }
 
 .footer-bottom {
-  background: #145214;
-  color: rgba(255, 255, 255, .6);
+  font-size: .85rem;
+  opacity: .7;
   text-align: center;
-  font-size: .78rem;
-  padding: 20px 10px;
-  border-radius: 4px;
 }
 
 /* ── RESPONSIVE ── */
